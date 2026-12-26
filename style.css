@@ -66,19 +66,6 @@ body {
   padding: 0.5rem 0.75rem;
   font-size: 0.95rem;
   border-radius: var(--radius-sm);
-
-.add-task-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.task-input,
-.priority-select,
-.add-task-btn {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.95rem;
-  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
 }
 

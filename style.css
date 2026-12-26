@@ -234,3 +234,38 @@ body {
     min-width: 0;
   }
 }
+/* Interactive States */
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  color: var(--priority-high-text);
+  background-color: var(--priority-high-bg);
+}
+
+.task-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+.column.drag-over {
+  background-color: #dfe5f2;
+  outline: 2px dashed var(--accent-color);
+  outline-offset: -4px;
+}

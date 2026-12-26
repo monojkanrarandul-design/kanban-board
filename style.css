@@ -19,6 +19,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --shadow-card: 0 1px 3px rgba(9, 30, 66, 0.15);
+  --shadow-card-hover: 0 4px 10px rgba(9, 30, 66, 0.2);
 }
 
 * {
@@ -65,6 +66,19 @@ body {
   padding: 0.5rem 0.75rem;
   font-size: 0.95rem;
   border-radius: var(--radius-sm);
+
+.add-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-input,
+.priority-select,
+.add-task-btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
 }
 
@@ -78,17 +92,28 @@ body {
   cursor: pointer;
 }
 
+.task-input:focus,
+.priority-select:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
 .add-task-btn {
   background-color: var(--accent-color);
   color: #ffffff;
   border-color: var(--accent-color);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .add-task-btn:hover {
   background-color: var(--accent-hover);
+}
+
+.add-task-btn:active {
+  transform: scale(0.98);
 }
 
 /* Board & Columns */
@@ -144,6 +169,18 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.task-card:active {
+  cursor: grabbing;
+  transform: translateY(0);
 }
 
 .task-title {

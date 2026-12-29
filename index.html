@@ -26,8 +26,32 @@
     </form>
   </header>
 
+  <section class="board-controls" aria-label="Board tools">
+    <div class="filter-group">
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Search tasks..."
+        aria-label="Search tasks by title"
+      >
+      <select id="priority-filter" class="priority-select" aria-label="Filter by priority">
+        <option value="all">All Priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div class="utility-group">
+      <button type="button" id="import-btn" class="secondary-btn">Import sample tasks</button>
+      <button type="button" id="clear-btn" class="danger-btn">Clear board</button>
+    </div>
+  </section>
+
+  <p id="status-message" class="status-message" role="status" aria-live="polite" hidden></p>
+
   <main class="board" id="board">
-    <!-- To Do Column -->
     <section class="column" data-status="todo">
       <div class="column-header">
         <h2 class="column-title">To Do <span class="task-count">(0)</span></h2>
@@ -35,7 +59,6 @@
       <div class="task-list"></div>
     </section>
 
-    <!-- In Progress Column -->
     <section class="column" data-status="in-progress">
       <div class="column-header">
         <h2 class="column-title">In Progress <span class="task-count">(0)</span></h2>
@@ -43,7 +66,6 @@
       <div class="task-list"></div>
     </section>
 
-    <!-- Done Column -->
     <section class="column" data-status="done">
       <div class="column-header">
         <h2 class="column-title">Done <span class="task-count">(0)</span></h2>

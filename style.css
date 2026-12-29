@@ -485,6 +485,89 @@ body {
   background-color: var(--priority-low-bg);
   color: var(--priority-low-text);
 }
+/* Week 3: Search, Filter & Utility Toolbar */
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1200px;
+  margin: 0 auto 1.25rem;
+}
+
+.filter-group,
+.utility-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-input {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  min-width: 240px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.secondary-btn,
+.danger-btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.secondary-btn {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background-color: var(--bg-column);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.danger-btn {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+  border: 1px solid transparent;
+}
+
+.danger-btn:hover {
+  background-color: #ffd5cc;
+}
+
+.status-message {
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+.status-message.error {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
 
 /* Stretch Goal: Stack columns on screens narrower than 700px */
 @media (max-width: 700px) {
